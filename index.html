@@ -1005,18 +1005,36 @@
       submitBtn.disabled = true;
       submitBtn.textContent = '접수 중입니다...';
 
-      try {
-        await fetch(SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: payload
-        });
+      // 시트 저장이 실제로 성공했는지 응답을 확인한다. 실패하면 1번 자동 재시도.
+      const sendOnce = async () => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        try {
+          const res = await fetch(SCRIPT_URL, { method: 'POST', body: payload, signal: controller.signal });
+          const data = await res.json();
+          return data && data.status === 'ok';
+        } finally {
+          clearTimeout(timer);
+        }
+      };
 
-        if (window.fbq) fbq('track', 'Lead', { content_name: subject });
-        alert(`${name}님(${phone}) 상담 신청이 완료되었습니다. 빠르게 연락드리겠습니다.`);
-        form.reset();
-      } catch (err) {
-        alert('신청 처리 중 오류가 발생했습니다. 전화(043-900-5252)로 문의해 주세요.');
+      try {
+        let ok = false;
+        try { ok = await sendOnce(); } catch (e) { ok = false; }
+        if (!ok) {
+          submitBtn.textContent = '다시 접수 중입니다...';
+          await new Promise(r => setTimeout(r, 1500));
+          try { ok = await sendOnce(); } catch (e) { ok = false; }
+        }
+
+        if (ok) {
+          if (window.fbq) fbq('track', 'Lead', { content_name: subject });
+          alert(`${name}님(${phone}) 상담 신청이 완료되었습니다. 빠르게 연락드리겠습니다.`);
+          form.reset();
+        } else {
+          // 입력 내용은 지우지 않아 바로 다시 누를 수 있게 둔다.
+          alert('죄송합니다. 신청이 정상적으로 접수되지 않았습니다.\n잠시 후 [무료 비용 상담 신청하기]를 다시 눌러 주시거나, 전화(043-900-5252)로 문의해 주세요.');
+        }
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalBtnText;
