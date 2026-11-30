@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="format-detection" content="telephone=no" />
   <title>청주치과 | 38만원~ 정직한 임플란트</title>
+  <!-- Meta Pixel: 청주 하얀드림치과 임플란트 랜딩 -->
+  <script>
+    window.PIXEL_ID = '1447289785135456';
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.PIXEL_ID);
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt=""
+    src="https://www.facebook.com/tr?id=1447289785135456&ev=PageView&noscript=1" /></noscript>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
@@ -583,7 +596,7 @@
       <div class="hero-price">38<span>만원~</span></div>
       <p class="hero-sub">
         인공 뿌리부터 겉 치아까지 정품 사용.<br>
-        <strong>전문의 6인이 책임집니다.</strong>
+        <strong>분야별 전문의가 함께 책임집니다.</strong>
       </p>
 
       <div class="hero-icon-grid">
@@ -635,7 +648,6 @@
           playsinline
           preload="auto"
         >
-          <source src="./worry-bone-loss.webm" type="video/webm" />
           <source src="./worry-bone-loss.mp4" type="video/mp4" />
         </video>
         <div class="video-caption-bubble">고민하는 사이 잇몸뼈는 계속 약해집니다</div>
@@ -671,14 +683,14 @@
     <!-- 3. TRUST -->
     <section class="bg-gray">
       <span class="sec-tag">TRUST</span>
-      <h2 class="sec-title">임플란트는 의료진 실력이<br>가장 중요합니다.<br><span class="highlight-teal">전문의 6인</span>이 책임집니다.</h2>
+      <h2 class="sec-title">임플란트는 의료진 실력이<br>가장 중요합니다.<br><span class="highlight-teal">분야별 전문의</span>가 책임집니다.</h2>
       <p class="sec-desc">
-        같은 재료를 써도 누가, 얼마나 정확하게 심느냐에 따라 수명이 달라집니다. 분야별 전문의 6인이 체계적인 협진으로 정밀하게 치료합니다.
+        같은 재료를 써도 누가, 얼마나 정확하게 심느냐에 따라 수명이 달라집니다. 분야별 전문의가 체계적인 협진으로 정밀하게 치료합니다.
       </p>
 
       <div class="doctor-card">
         <div class="doctor-points">
-          <span>전문의 6인 협진</span>
+          <span>분야별 전문의 협진</span>
           <span>과잉진료 없음</span>
           <span>내 치아 최대한 살리기</span>
         </div>
@@ -904,10 +916,11 @@
       </div>
       <form class="consult-form" id="consultForm">
         <input type="text" class="form-input" name="name" placeholder="성함을 입력해 주세요" required />
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;" />
         <div class="phone-group">
-          <input type="tel" class="form-input" name="p1" value="010" maxlength="3" required />
-          <input type="tel" class="form-input" name="p2" placeholder="0000" maxlength="4" required />
-          <input type="tel" class="form-input" name="p3" placeholder="0000" maxlength="4" required />
+          <input type="tel" class="form-input" name="p1" value="010" maxlength="3" inputmode="numeric" pattern="01[016789]" required />
+          <input type="tel" class="form-input" name="p2" placeholder="0000" maxlength="4" inputmode="numeric" pattern="[0-9]{3,4}" required />
+          <input type="tel" class="form-input" name="p3" placeholder="0000" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" required />
         </div>
         <select class="form-select" name="subject">
           <option value="38만원 임플란트">38만원 임플란트 상담</option>
@@ -949,6 +962,17 @@
       }
     });
 
+    // Meta 이벤트: 전화 버튼 클릭 = Contact, 폼 첫 입력 = FormStart(맞춤)
+    document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+      a.addEventListener('click', () => { if (window.fbq) fbq('track', 'Contact'); });
+    });
+    let formStarted = false;
+    document.getElementById('consultForm').addEventListener('focusin', () => {
+      if (formStarted) return;
+      formStarted = true;
+      if (window.fbq) fbq('trackCustom', 'FormStart');
+    });
+
     // 상담 폼 제출 처리 (구글 스프레드시트 & 이메일 연동)
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZWnX3h3ODvIudZcG_xtGl3_RBq8xxx3V-Vr0dL-YXDcONrYf4WJOAgmfZ7mi-YpOo/exec';
 
@@ -960,8 +984,17 @@
       const originalBtnText = submitBtn.textContent;
 
       const formData = new FormData(form);
+      if (formData.get('website')) return; // 자동 입력 스팸 차단
       const name = formData.get('name').trim();
-      const phone = `${formData.get('p1')}-${formData.get('p2')}-${formData.get('p3')}`;
+      const p1 = String(formData.get('p1')).trim();
+      const p2 = String(formData.get('p2')).trim();
+      const p3 = String(formData.get('p3')).trim();
+      if (name.length < 2) { alert('성함을 정확히 입력해 주세요.'); return; }
+      if (!/^01[016789]$/.test(p1) || !/^\d{3,4}$/.test(p2) || !/^\d{4}$/.test(p3) || /^(\d)\1+$/.test(p2 + p3)) {
+        alert('연락처를 정확히 입력해 주세요.');
+        return;
+      }
+      const phone = `${p1}-${p2}-${p3}`;
       const subject = formData.get('subject');
 
       const payload = new URLSearchParams();
@@ -979,6 +1012,7 @@
           body: payload
         });
 
+        if (window.fbq) fbq('track', 'Lead', { content_name: subject });
         alert(`${name}님(${phone}) 상담 신청이 완료되었습니다. 빠르게 연락드리겠습니다.`);
         form.reset();
       } catch (err) {
