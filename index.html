@@ -18,6 +18,14 @@
   </script>
   <noscript><img height="1" width="1" style="display:none" alt=""
     src="https://www.facebook.com/tr?id=1447289785135456&ev=PageView&noscript=1" /></noscript>
+  <!-- Google 태그 (Google Ads 전환: 임플란트 상담신청_랜딩) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18578121484"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18578121484');
+  </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
@@ -1026,6 +1034,18 @@
       return n.slice(0, 3) + '-' + n.slice(3, 7) + '-' + n.slice(7);
     }
 
+    // 유입경로: 광고 주소의 표시(utm_source)나 클릭 ID로 메타/유튜브 구분. 페이지 안에서 이동해도 유지되게 저장
+    function detectSource() {
+      const q = new URLSearchParams(location.search);
+      const u = (q.get('utm_source') || '').toLowerCase();
+      if (/youtube|google|gads/.test(u) || q.has('gclid') || q.has('gbraid') || q.has('wbraid')) return '유튜브';
+      if (/meta|facebook|fb|ig|instagram/.test(u) || q.has('fbclid')) return '메타';
+      return '';
+    }
+    let SOURCE = '';
+    try { SOURCE = detectSource() || sessionStorage.getItem('lp_source') || '기타'; sessionStorage.setItem('lp_source', SOURCE); }
+    catch (e) { SOURCE = detectSource() || '기타'; }
+
     // 상담 폼 제출 처리 (구글 스프레드시트 & 이메일 연동)
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZWnX3h3ODvIudZcG_xtGl3_RBq8xxx3V-Vr0dL-YXDcONrYf4WJOAgmfZ7mi-YpOo/exec';
     let formStarted = false;
@@ -1070,6 +1090,7 @@
         payload.append('name', name);
         payload.append('phone', phone);
         payload.append('subject', subject);
+        payload.append('source', SOURCE);
 
         submitBtn.disabled = true;
         submitBtn.textContent = '접수 중입니다...';
@@ -1101,6 +1122,7 @@
           }
           if (result.ok) {
             if (window.fbq) fbq('track', 'Lead');
+            try { if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18578121484/UjqsCLyv2cIdEIzG3ppF' }); } catch (e) {}
             trackCustom('LeadPos', { pos });
             alert(`${name}님(${phone}) 상담 신청이 완료되었습니다.\n청주 지역 치과 상담실에서 곧 전화드리겠습니다.`);
             form.reset();
