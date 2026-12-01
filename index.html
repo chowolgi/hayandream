@@ -549,7 +549,19 @@
       font-size: 14px;
       font-family: inherit;
     }
-    .phone-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .form-input, .form-select { font-size: 16px; height: 48px; }
+    .form-input:focus { outline: 2px solid var(--lime); }
+    .agree-box a, .agree-inline a { color: inherit; text-decoration: underline; }
+    .agree-inline { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; padding: 2px 2px; }
+    .agree-inline input, .agree-box input { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* 상단 빠른 상담 */
+    .quick-wrap { background: var(--teal-deep); color: #fff; padding: 24px 20px 28px; }
+    .quick-title { font-size: 19px; font-weight: 800; line-height: 1.4; margin-bottom: 14px; word-break: keep-all; }
+    .quick-title em { font-style: normal; color: var(--lime); }
+    .assure-list { list-style: none; margin-top: 14px; display: grid; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.86); }
+    .assure-list li { padding-left: 18px; position: relative; word-break: keep-all; }
+    .assure-list li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 9px; height: 5px; border-left: 2px solid var(--lime); border-bottom: 2px solid var(--lime); transform: rotate(-45deg); }
     .agree-box {
       background: rgba(255, 255, 255, 0.08);
       border-radius: 8px;
@@ -625,8 +637,26 @@
 
       <div class="hero-btns">
         <a href="tel:043-900-5252" class="btn btn-dark">전화 상담하기</a>
-        <a href="#consult" class="btn btn-white">38만원 비용 확인</a>
+        <a href="#quick" class="btn btn-white">38만원 비용 확인</a>
       </div>
+    </section>
+
+    <!-- 1-1. 빠른 상담 (첫 화면 바로 아래) -->
+    <section class="quick-wrap" id="quick">
+      <p class="quick-title">내 치아 기준 <em>정확한 비용</em>,<br>전화 한 통으로 안내받으세요</p>
+      <form class="consult-form" data-pos="top">
+        <input type="text" class="form-input" name="name" placeholder="성함" autocomplete="name" required />
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;" />
+        <input type="tel" class="form-input" name="phone" placeholder="연락처 (010-0000-0000)" inputmode="numeric" autocomplete="tel" maxlength="13" required />
+        <input type="hidden" name="subject" value="38만원 임플란트" />
+        <label class="agree-inline"><input type="checkbox" required /> 개인정보 수집·이용 동의 (필수) <a href="./privacy.html" target="_blank" rel="noopener">보기</a></label>
+        <button type="submit" class="btn btn-shine" style="width:100%; height:52px; font-size:16px;">38만원 비용 상담 신청</button>
+      </form>
+      <ul class="assure-list">
+        <li>청주 지역 치과 상담실에서 직접 전화드립니다</li>
+        <li>비용 안내만 드리고, 예약은 원하실 때만 잡습니다</li>
+        <li>상담이 끝나면 연락처는 바로 파기합니다</li>
+      </ul>
     </section>
 
     <!-- 2. WHY WORRY? + 자동재생 잇몸뼈 변화 영상 -->
@@ -646,7 +676,7 @@
           muted
           loop
           playsinline
-          preload="auto"
+          preload="metadata"
         >
           <source src="./worry-bone-loss.mp4" type="video/mp4" />
         </video>
@@ -914,25 +944,25 @@
         <h2 class="sec-title">미룰수록 잇몸뼈는<br>조금씩 줄어듭니다</h2>
         <p class="sec-desc">연락처만 남겨주시면 내 치아에 맞는 정확한 비용을<br>부담 없이 안내해 드립니다.</p>
       </div>
-      <form class="consult-form" id="consultForm">
-        <input type="text" class="form-input" name="name" placeholder="성함을 입력해 주세요" required />
+      <form class="consult-form" id="consultForm" data-pos="bottom">
+        <input type="text" class="form-input" name="name" placeholder="성함을 입력해 주세요" autocomplete="name" required />
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;" />
-        <div class="phone-group">
-          <input type="tel" class="form-input" name="p1" value="010" maxlength="3" inputmode="numeric" pattern="01[016789]" required />
-          <input type="tel" class="form-input" name="p2" placeholder="0000" maxlength="4" inputmode="numeric" pattern="[0-9]{3,4}" required />
-          <input type="tel" class="form-input" name="p3" placeholder="0000" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" required />
-        </div>
+        <input type="tel" class="form-input" name="phone" placeholder="연락처 (010-0000-0000)" inputmode="numeric" autocomplete="tel" maxlength="13" required />
         <select class="form-select" name="subject">
           <option value="38만원 임플란트">38만원 임플란트 상담</option>
           <option value="만65세 건강보험">만 65세 이상 건강보험 임플란트</option>
           <option value="뼈이식/재수술">뼈이식 · 재수술 상담</option>
         </select>
         <div class="agree-box">
-          <label><input type="checkbox" required /> [필수] 개인정보 수집 및 이용 동의</label>
+          <label><input type="checkbox" required /> [필수] 개인정보 수집 및 이용 동의 <a href="./privacy.html" target="_blank" rel="noopener">보기</a></label>
           <p class="agree-desc">수집항목: 성함, 연락처 | 목적: 임플란트 비용 상담 | 보유기간: 상담 완료 후 지체 없이 파기</p>
         </div>
         <button type="submit" class="btn btn-shine" style="width:100%; height:54px; font-size:16px; margin-top:4px;">무료 비용 상담 신청하기</button>
       </form>
+      <ul class="assure-list">
+        <li>청주 지역 치과 상담실에서 직접 전화드립니다</li>
+        <li>비용 안내만 드리고, 예약은 원하실 때만 잡습니다</li>
+      </ul>
     </section>
 
     <!-- 하단 고정 바 -->
@@ -962,7 +992,7 @@
       }
     });
 
-    // Meta 이벤트: 전화 버튼 클릭 = Contact, 폼 첫 입력 = FormStart(맞춤)
+    // Meta 이벤트: 전화 버튼 클릭 = Contact
     document.querySelectorAll('a[href^="tel:"]').forEach(a => {
       a.addEventListener('click', () => { if (window.fbq) fbq('track', 'Contact'); });
     });
@@ -970,95 +1000,120 @@
     function trackCustom(name, params) {
       try { if (window.fbq) fbq('trackCustom', name, params || {}); } catch (e) {}
     }
-    // 브라우저 기본 검사(필수 칸·번호 형식)에 걸려 제출이 막힌 경우도 1번 기록
-    let invalidTracked = false;
-    document.getElementById('consultForm').addEventListener('invalid', (e) => {
-      if (invalidTracked) return;
-      invalidTracked = true;
-      trackCustom('SubmitInvalid', { field: (e.target && (e.target.name || e.target.type)) || 'unknown', by: 'browser' });
-    }, true);
 
-    let formStarted = false;
-    document.getElementById('consultForm').addEventListener('focusin', () => {
-      if (formStarted) return;
-      formStarted = true;
-      if (window.fbq) fbq('trackCustom', 'FormStart');
-    });
+    // 이탈 진단용: 스크롤 깊이(50%/90%), 폼이 화면에 보였는지(FormView)
+    const scrollMarks = { 50: false, 90: false };
+    window.addEventListener('scroll', () => {
+      const d = document.documentElement;
+      const pct = (scrollY + innerHeight) / d.scrollHeight * 100;
+      [50, 90].forEach(m => { if (!scrollMarks[m] && pct >= m) { scrollMarks[m] = true; trackCustom('ScrollDepth', { percent: m }); } });
+    }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      const seen = {};
+      const io = new IntersectionObserver(entries => entries.forEach(en => {
+        const pos = en.target.dataset.pos;
+        if (en.isIntersecting && !seen[pos]) { seen[pos] = true; trackCustom('FormView', { pos }); }
+      }), { threshold: 0.5 });
+      document.querySelectorAll('form.consult-form').forEach(f => io.observe(f));
+    }
+
+    // 연락처 자동 하이픈 (010-1234-5678)
+    function formatPhone(v) {
+      const n = v.replace(/\D/g, '').slice(0, 11);
+      if (n.length < 4) return n;
+      if (n.length < 8) return n.slice(0, 3) + '-' + n.slice(3);
+      if (n.length === 10) return n.slice(0, 3) + '-' + n.slice(3, 6) + '-' + n.slice(6);
+      return n.slice(0, 3) + '-' + n.slice(3, 7) + '-' + n.slice(7);
+    }
 
     // 상담 폼 제출 처리 (구글 스프레드시트 & 이메일 연동)
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZWnX3h3ODvIudZcG_xtGl3_RBq8xxx3V-Vr0dL-YXDcONrYf4WJOAgmfZ7mi-YpOo/exec';
+    let formStarted = false;
+    let invalidTracked = false;
 
-    document.getElementById('consultForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
+    document.querySelectorAll('form.consult-form').forEach(form => {
+      const pos = form.dataset.pos;
+      const phoneInput = form.querySelector('input[name="phone"]');
+      phoneInput.addEventListener('input', () => { phoneInput.value = formatPhone(phoneInput.value); });
 
-      const form = this;
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn.textContent;
+      form.addEventListener('focusin', () => {
+        if (formStarted) return;
+        formStarted = true;
+        trackCustom('FormStart', { pos });
+      });
+      // 브라우저 기본 검사(필수 칸·동의 체크)에 걸려 제출이 막힌 경우도 1번 기록
+      form.addEventListener('invalid', (e) => {
+        if (invalidTracked) return;
+        invalidTracked = true;
+        trackCustom('SubmitInvalid', { field: (e.target && (e.target.name || e.target.type)) || 'unknown', by: 'browser', pos });
+      }, true);
 
-      const formData = new FormData(form);
-      if (formData.get('website')) return; // 자동 입력 스팸 차단
-      const name = formData.get('name').trim();
-      const p1 = String(formData.get('p1')).trim();
-      const p2 = String(formData.get('p2')).trim();
-      const p3 = String(formData.get('p3')).trim();
-      if (name.length < 2) { trackCustom('SubmitInvalid', { field: 'name' }); alert('성함을 정확히 입력해 주세요.'); return; }
-      if (!/^01[016789]$/.test(p1) || !/^\d{3,4}$/.test(p2) || !/^\d{4}$/.test(p3) || /^(\d)\1+$/.test(p2 + p3)) {
-        trackCustom('SubmitInvalid', { field: 'phone' });
-        alert('연락처를 정확히 입력해 주세요.');
-        return;
-      }
-      const phone = `${p1}-${p2}-${p3}`;
-      const subject = formData.get('subject');
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.textContent;
 
-      const payload = new URLSearchParams();
-      payload.append('name', name);
-      payload.append('phone', phone);
-      payload.append('subject', subject);
+        const formData = new FormData(form);
+        if (formData.get('website')) return; // 자동 입력 스팸 차단
+        const name = String(formData.get('name')).trim();
+        const digits = String(formData.get('phone')).replace(/\D/g, '');
+        if (name.length < 2) { trackCustom('SubmitInvalid', { field: 'name', pos }); alert('성함을 정확히 입력해 주세요.'); return; }
+        if (!/^01[016789]\d{7,8}$/.test(digits) || /^(\d)\1+$/.test(digits.slice(3))) {
+          trackCustom('SubmitInvalid', { field: 'phone', pos });
+          alert('연락처를 정확히 입력해 주세요.\n예) 010-1234-5678');
+          return;
+        }
+        const phone = formatPhone(digits);
+        const subject = formData.get('subject');
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = '접수 중입니다...';
+        const payload = new URLSearchParams();
+        payload.append('name', name);
+        payload.append('phone', phone);
+        payload.append('subject', subject);
 
-      // 시트 저장이 실제로 성공했는지 응답을 확인한다. 실패하면 1번 자동 재시도.
-      // 결과: { ok, reason } — reason은 실패 원인 기록용(timeout / network / bad_response / script_error)
-      const sendOnce = async () => {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 20000);
+        submitBtn.disabled = true;
+        submitBtn.textContent = '접수 중입니다...';
+
+        // 시트 저장이 실제로 성공했는지 응답을 확인한다. 실패하면 1번 자동 재시도.
+        const sendOnce = async () => {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 20000);
+          try {
+            const res = await fetch(SCRIPT_URL, { method: 'POST', body: payload, signal: controller.signal });
+            let data = null;
+            try { data = await res.json(); } catch (e) { return { ok: false, reason: 'bad_response_' + res.status }; }
+            if (data && data.status === 'ok') return { ok: true };
+            return { ok: false, reason: 'script_error' };
+          } catch (e) {
+            return { ok: false, reason: e && e.name === 'AbortError' ? 'timeout' : 'network' };
+          } finally {
+            clearTimeout(timer);
+          }
+        };
+
         try {
-          const res = await fetch(SCRIPT_URL, { method: 'POST', body: payload, signal: controller.signal });
-          let data = null;
-          try { data = await res.json(); } catch (e) { return { ok: false, reason: 'bad_response_' + res.status }; }
-          if (data && data.status === 'ok') return { ok: true };
-          return { ok: false, reason: 'script_error' };
-        } catch (e) {
-          return { ok: false, reason: e && e.name === 'AbortError' ? 'timeout' : 'network' };
+          let result = await sendOnce();
+          if (!result.ok) {
+            trackCustom('SubmitRetry', { reason: result.reason, pos });
+            submitBtn.textContent = '다시 접수 중입니다...';
+            await new Promise(r => setTimeout(r, 1500));
+            result = await sendOnce();
+          }
+          if (result.ok) {
+            if (window.fbq) fbq('track', 'Lead');
+            trackCustom('LeadPos', { pos });
+            alert(`${name}님(${phone}) 상담 신청이 완료되었습니다.\n청주 지역 치과 상담실에서 곧 전화드리겠습니다.`);
+            form.reset();
+          } else {
+            trackCustom('SubmitFail', { reason: result.reason, pos });
+            // 입력 내용은 지우지 않아 바로 다시 누를 수 있게 둔다.
+            alert('죄송합니다. 신청이 정상적으로 접수되지 않았습니다.\n잠시 후 다시 눌러 주시거나, 전화(043-900-5252)로 문의해 주세요.');
+          }
         } finally {
-          clearTimeout(timer);
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
         }
-      };
-
-      try {
-        let result = await sendOnce();
-        if (!result.ok) {
-          trackCustom('SubmitRetry', { reason: result.reason });
-          submitBtn.textContent = '다시 접수 중입니다...';
-          await new Promise(r => setTimeout(r, 1500));
-          result = await sendOnce();
-        }
-        const ok = result.ok;
-        if (!ok) trackCustom('SubmitFail', { reason: result.reason });
-
-        if (ok) {
-          if (window.fbq) fbq('track', 'Lead', { content_name: subject });
-          alert(`${name}님(${phone}) 상담 신청이 완료되었습니다. 빠르게 연락드리겠습니다.`);
-          form.reset();
-        } else {
-          // 입력 내용은 지우지 않아 바로 다시 누를 수 있게 둔다.
-          alert('죄송합니다. 신청이 정상적으로 접수되지 않았습니다.\n잠시 후 [무료 비용 상담 신청하기]를 다시 눌러 주시거나, 전화(043-900-5252)로 문의해 주세요.');
-        }
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
-      }
+      });
     });
   </script>
 </body>
