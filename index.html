@@ -569,6 +569,46 @@
     .price-row small { display: block; font-size: 12px; color: var(--text-light); margin-top: 2px; }
     .price-val { font-size: 18px; font-weight: 900; color: var(--teal-main); }
     .price-row.featured .price-val { font-size: 23px; color: var(--teal-deep); }
+    .price-why {
+      margin-top: 16px;
+      background: #fff;
+      border: 1.5px solid #cdebe8;
+      border-radius: 16px;
+      padding: 18px 16px;
+    }
+    .price-why h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      text-align: center;
+      word-break: keep-all;
+    }
+    .price-why h3 em { font-style: normal; color: var(--teal-light); }
+    .price-why ol { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .price-why li { display: flex; gap: 10px; text-align: left; }
+    .price-why li b {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      border-radius: 8px;
+      background: var(--teal-main);
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+    .price-why li strong { display: block; font-size: 14.5px; color: var(--text-dark); margin-bottom: 2px; word-break: keep-all; }
+    .price-why li span { display: block; font-size: 13px; color: var(--text-mid); line-height: 1.6; word-break: keep-all; }
+    .hero-why-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lime);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
 
     /* 6. REVIEWS & FAQ */
     .review-row {
@@ -699,6 +739,7 @@
         인공 뿌리부터 겉 치아까지 정품 사용.<br>
         <strong>전문의 5인 포함 의료진 6인이 함께 책임집니다.</strong>
       </p>
+      <a href="#why-price" class="hero-why-link">38만원이 어떻게 가능한지 보기 ↓</a>
 
       <div class="hero-icon-grid">
         <div class="hero-icon-card">
@@ -989,6 +1030,15 @@
           <span class="price-val">보험 적용</span>
         </div>
       </div>
+
+      <div class="price-why" id="why-price">
+        <h3>38만원, <em>어떻게 가능한가요?</em></h3>
+        <ol>
+          <li><b>1</b><div><strong>국산 정품 '기본형' 임플란트 가격입니다</strong><span>인공 뿌리·연결 기둥·겉 치아까지 모두 포함한 국산 정품 기본형 기준입니다. 오스템·덴티움 같은 브랜드형은 가격이 따로 있고, 상담 때 차이를 비교해 드립니다.</span></div></li>
+          <li><b>2</b><div><strong>가격이 낮다고 진료가 달라지지 않습니다</strong><span>같은 의료진(전문의 5인 포함 6인)이 같은 3D-CT 정밀 진단을 거쳐 진료합니다.</span></div></li>
+          <li><b>3</b><div><strong>추가 비용은 시술 전에 먼저 말씀드립니다</strong><span>뼈이식처럼 따로 비용이 드는 경우는 통화와 진단 때 미리 안내하고, 동의하실 때만 진행합니다.</span></div></li>
+        </ol>
+      </div>
     </section>
 
     <!-- 6. SHORT REVIEWS & FAQ -->
@@ -1010,6 +1060,13 @@
 
       <h3 style="font-size:17px; font-weight:800; margin-bottom:12px;">자주 묻는 질문</h3>
       <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">Q. 38만원이면 너무 싼데, 괜찮은 건가요?<span class="faq-arrow">▼</span></button>
+          <div class="faq-a">
+            <p>국산 정품 기본형 임플란트(인공 뿌리·연결 기둥·겉 치아 포함) 기준 가격입니다. 오스템·덴티움 같은 브랜드형은 가격이 따로 있습니다.</p>
+            <p>어떤 제품이든 같은 의료진이 같은 3D-CT 진단을 거쳐 진료합니다. 내 경우 어떤 제품이 맞는지와 총비용은 상담 통화에서 먼저 안내해 드립니다.</p>
+          </div>
+        </div>
         <div class="faq-item">
           <button class="faq-q">Q. 38만원 외에 추가 비용이 생기나요?<span class="faq-arrow">▼</span></button>
           <div class="faq-a">
