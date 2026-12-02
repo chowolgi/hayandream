@@ -227,6 +227,31 @@
       margin-left: 2px;
       letter-spacing: -0.02em;
     }
+    .hero-was {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 6px;
+    }
+    .hero-was s { text-decoration-thickness: 2px; }
+    .hero-was b {
+      background: #ff5a3c;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .price-val s {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-light);
+      text-align: right;
+    }
     .hero-sub {
       font-size: 14.5px;
       color: rgba(255, 255, 255, 0.92);
@@ -734,12 +759,13 @@
         임플란트는 <span class="highlight-lime">의료진 실력</span>이<br>
         가장 중요합니다.
       </h1>
-      <div class="hero-price">38<span>만원~</span></div>
+      <div class="hero-was">오스템 임플란트 정가 <s>69만원</s> <b>31만원 할인</b></div>
+      <div class="hero-price">38<span>만원</span></div>
       <p class="hero-sub">
         인공 뿌리부터 겉 치아까지 정품 사용.<br>
         <strong>전문의 5인 포함 의료진 6인이 함께 책임집니다.</strong>
       </p>
-      <a href="#why-price" class="hero-why-link">38만원이 어떻게 가능한지 보기 ↓</a>
+      <a href="#why-price" class="hero-why-link">할인 조건·포함 항목 보기 ↓</a>
 
       <div class="hero-icon-grid">
         <div class="hero-icon-card">
@@ -760,7 +786,7 @@
           <div class="hero-icon-thumb">
             <img src="./hero-cost.svg" class="icon-cost" alt="거품 뺀 38만원" />
           </div>
-          <strong>38만원~</strong>
+          <strong>38만원</strong>
           <span>추가 비용 걱정 없는<br>투명한 가격</span>
         </div>
       </div>
@@ -1018,12 +1044,12 @@
       <p class="sec-desc">내원 전 보신 기준 그대로 정직하게 안내해 드립니다.</p>
       <div class="price-list">
         <div class="price-row featured">
-          <div><strong>국산 정품 임플란트</strong><small>인공 뿌리 + 연결 기둥 + 겉 치아 포함</small></div>
-          <span class="price-val">38만원~</span>
+          <div><strong>오스템 정품 임플란트</strong><small>인공 뿌리 + 연결 기둥 + 겉 치아 포함<br>12월 상담 예약 한정 할인</small></div>
+          <span class="price-val"><s>69만원</s>38만원</span>
         </div>
         <div class="price-row">
-          <div><strong>오스템 정품 임플란트</strong><small>뼈와 잘 붙는 오스템 정품</small></div>
-          <span class="price-val">별도 문의</span>
+          <div><strong>그 밖의 임플란트</strong><small>덴티움 등 다른 제품</small></div>
+          <span class="price-val">상담 시 안내</span>
         </div>
         <div class="price-row">
           <div><strong>만 65세 이상 건강보험</strong><small>평생 2개까지 본인부담 30%</small></div>
@@ -1032,9 +1058,9 @@
       </div>
 
       <div class="price-why" id="why-price">
-        <h3>38만원, <em>어떻게 가능한가요?</em></h3>
+        <h3>정가 69만원이 <em>왜 38만원인가요?</em></h3>
         <ol>
-          <li><b>1</b><div><strong>국산 정품 '기본형' 임플란트 가격입니다</strong><span>인공 뿌리·연결 기둥·겉 치아까지 모두 포함한 국산 정품 기본형 기준입니다. 오스템·덴티움 같은 브랜드형은 가격이 따로 있고, 상담 때 차이를 비교해 드립니다.</span></div></li>
+          <li><b>1</b><div><strong>정가 69만원 오스템 임플란트, 12월 상담 예약 한정 할인가입니다</strong><span>병원이 공개한 비급여 가격(오스템 임플란트 1개 69만원)에서 31만원을 할인했습니다. 인공 뿌리·연결 기둥·겉 치아까지 모두 포함된 가격입니다.</span></div></li>
           <li><b>2</b><div><strong>가격이 낮다고 진료가 달라지지 않습니다</strong><span>같은 의료진(전문의 5인 포함 6인)이 같은 3D-CT 정밀 진단을 거쳐 진료합니다.</span></div></li>
           <li><b>3</b><div><strong>추가 비용은 시술 전에 먼저 말씀드립니다</strong><span>뼈이식처럼 따로 비용이 드는 경우는 통화와 진단 때 미리 안내하고, 동의하실 때만 진행합니다.</span></div></li>
         </ol>
@@ -1063,14 +1089,14 @@
         <div class="faq-item">
           <button class="faq-q">Q. 38만원이면 너무 싼데, 괜찮은 건가요?<span class="faq-arrow">▼</span></button>
           <div class="faq-a">
-            <p>국산 정품 기본형 임플란트(인공 뿌리·연결 기둥·겉 치아 포함) 기준 가격입니다. 오스템·덴티움 같은 브랜드형은 가격이 따로 있습니다.</p>
-            <p>어떤 제품이든 같은 의료진이 같은 3D-CT 진단을 거쳐 진료합니다. 내 경우 어떤 제품이 맞는지와 총비용은 상담 통화에서 먼저 안내해 드립니다.</p>
+            <p>정가 69만원인 오스템 정품 임플란트(인공 뿌리·연결 기둥·겉 치아 포함)를 12월 상담 예약 분에 한해 38만원으로 할인한 가격입니다.</p>
+            <p>할인가라도 같은 의료진이 같은 3D-CT 진단을 거쳐 진료합니다. 내 경우 총비용은 상담 통화에서 먼저 안내해 드립니다.</p>
           </div>
         </div>
         <div class="faq-item">
           <button class="faq-q">Q. 38만원 외에 추가 비용이 생기나요?<span class="faq-arrow">▼</span></button>
           <div class="faq-a">
-            <p>기본 식립은 38만원부터이며, 잇몸뼈가 부족해 뼈이식이 필요한 경우에만 시술 전 미리 정확히 안내해 드립니다.</p>
+            <p>임플란트 1개 기본 식립은 38만원이며, 잇몸뼈가 부족해 뼈이식이 필요한 경우에만 시술 전 미리 정확히 안내해 드립니다.</p>
           </div>
         </div>
         <div class="faq-item">
